@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Адаптация сайта под телефоны -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sky</title>
+
+    <style>
+
+        /* =================================
+           1. ОСНОВНЫЕ НАСТРОЙКИ СТРАНИЦЫ
+        ================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            overflow: hidden;
+            background: #080f35;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+
+        /* =================================
+           2. ФОНОВОЕ ИЗОБРАЖЕНИЕ
+        ================================= */
+
+        .start-screen {
+            position: relative;
+
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100svh;
+
+            /* Путь к фоновой картинке */
+            background-image: url("bfbeb3d8-8b83-4fb5-8ac0-b626cea0ada8.png");
+
+            /* Растягиваем картинку на весь экран */
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+
+        /* =================================
+           3. КНОПКА НАЧАТЬ ПУТЕШЕСТВИЕ
+        ================================= */
+
+        .start-link {
+
+            /* Расположение кнопки по центру */
+            position: absolute;
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+
+            /* Размер кнопки */
+            width: min(32vw, 510px);
+            height: 11vh;
+
+            /* Выравнивание текста */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            /* Цвет текста */
+            color: white;
+
+            /* Размер и стиль надписи */
+            font-size: clamp(14px, 2vw, 24px);
+            font-weight: normal;
+            text-align: center;
+
+            /* Свечение текста */
+            text-shadow:
+                0 0 5px white,
+                0 0 12px rgba(255, 255, 255, 0.8);
+
+            /* Полупрозрачный фон кнопки */
+            background: rgba(55, 75, 145, 0.88);
+
+            /* Размытие фона за кнопкой */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+
+            /* Оформление границ */
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 60px;
+
+            /* Убираем подчёркивание ссылки */
+            text-decoration: none;
+
+            /* Курсор при наведении */
+            cursor: pointer;
+
+            /* Плавность анимации */
+            transition: all 0.4s ease;
+
+            /* Свечение кнопки */
+            box-shadow:
+                0 0 15px rgba(255, 255, 255, 0.2),
+                0 0 35px rgba(150, 170, 255, 0.2);
+
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+        /* =================================
+           4. ЭФФЕКТ ПРИ НАВЕДЕНИИ НА КНОПКУ
+        ================================= */
+
+        .start-link:hover {
+
+            /* Кнопка немного увеличивается */
+            transform: translate(-50%, -50%) scale(1.05);
+
+            /* Усиливаем свечение */
+            box-shadow:
+                0 0 20px rgba(255, 255, 255, 0.6),
+                0 0 45px rgba(170, 190, 255, 0.5);
+
+            /* Немного осветляем фон */
+            background: rgba(85, 105, 175, 0.9);
+        }
+
+
+        /* =================================
+           5. ЭФФЕКТ ПРИ НАЖАТИИ
+        ================================= */
+
+        .start-link:active {
+            transform: translate(-50%, -50%) scale(0.97);
+        }
+
+
+        /* =================================
+           6. АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ
+        ================================= */
+
+        @media (max-width: 600px) {
+
+            /* Настройка фона */
+            .start-screen {
+                background-position: center center;
+            }
+
+            /* Настройка кнопки */
+            .start-link {
+                width: 88vw;
+                height: 12vh;
+
+                font-size: 18px;
+            }
+
+        }
+
+
+        /* =================================
+           7. ДОПОЛНИТЕЛЬНАЯ ПОДСВЕТКА
+        ================================= */
+
+        .start-link:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 5px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =================================
+         8. ГЛАВНЫЙ ЭКРАН САЙТА
+    ================================== -->
+
+    <main class="start-screen">
+
+
+        <!-- =================================
+             9. КНОПКА-ПЕРЕХОД НА ДРУГОЙ САЙТ
+
+             Вместо https://example.com
+             вставь адрес нужного сайта.
+
+             target="_blank" открывает ссылку
+             в новой вкладке.
+
+             Если убрать target="_blank",
+             ссылка откроется в этой же вкладке.
+        ================================== -->
+
+        <a
+            class="start-link"
+            href="index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Начать путешествие в мире неба"
+            title="Начать путешествие в мире Неба">
+
+            Отправиться в Небо
+
+        </a>
+
+
+    </main>
+
+</body>
+
+</html>
+
